@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>沈阳师范大学 · 没有春假的五一 | 悲惨纪实</title>
+    <!-- 引入一点点优雅的字体，增加悲壮氛围 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,700;14..32,800&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e1a1a 0%, #2d2a2a 100%);
+            font-family: 'Inter', 'Noto Serif SC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            color: #ece8e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        /* 主容器：废墟剧院风格 */
+        .tragedy-container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(22, 20, 18, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 3rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            border: 1px solid rgba(230, 180, 100, 0.2);
+            transition: all 0.2s;
+        }
+
+        /* 破损感的头部 */
+        .hero-grief {
+            background: radial-gradient(circle at 20% 30%, #2c241e, #0f0d0b);
+            padding: 3rem 2rem 2rem 2rem;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px dashed #a56b2f;
+        }
+
+        .hero-grief::before {
+            content: "⛆";
+            font-size: 140px;
+            position: absolute;
+            bottom: -30px;
+            left: 5%;
+            opacity: 0.1;
+            font-family: monospace;
+            pointer-events: none;
+            transform: rotate(15deg);
+            color: #8b5a2b;
+        }
+
+        .hero-grief::after {
+            content: "✘";
+            font-size: 180px;
+            position: absolute;
+            top: -20px;
+            right: 0%;
+            opacity: 0.08;
+            font-weight: bold;
+            pointer-events: none;
+            color: #b87c4a;
+        }
+
+        .campus-badge {
+            display: inline-block;
+            background: #3d2c1f;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+            text-transform: uppercase;
+            border: 1px solid #b87a47;
+            color: #f3cf9a;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1.6rem;
+        }
+
+        h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #f8e3c2, #cfaa7a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            letter-spacing: -0.01em;
+        }
+
+        .sub-hell {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-top: 1rem;
+            color: #c1aa8a;
+            border-top: 1px solid rgba(180, 130, 70, 0.4);
+            display: inline-block;
+            padding-top: 0.8rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        /* 悲惨核心数据区 */
+        .misery-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding: 3rem 2rem;
+            background: #191511e0;
+            border-bottom: 1px solid #45341f;
+        }
+
+        .stat-card {
+            background: #251f19;
+            padding: 1.6rem 1.8rem;
+            border-radius: 2rem;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 10px 20px -5px black;
+            border: 1px solid rgba(200, 150, 80, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            border-color: #c68642;
+            background: #2f251e;
+        }
+
+        .stat-number {
+            font-size: 3.6rem;
+            font-weight: 800;
+            color: #e6b17e;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            color: #b7a07e;
+        }
+
+        .stat-footnote {
+            font-size: 0.7rem;
+            color: #876e4c;
+            margin-top: 0.5rem;
+        }
+
+        /* 悲惨叙事长文 */
+        .lament-section {
+            padding: 2.8rem 2rem;
+            background: #13100df2;
+        }
+
+        .lament-text {
+            max-width: 860px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            text-align: center;
+            font-weight: 400;
+            color: #ebddcd;
+            background: rgba(0,0,0,0.35);
+            padding: 2rem;
+            border-radius: 3rem;
+            border-left: 8px solid #bb793f;
+            border-right: 8px solid #bb793f;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .lament-text p {
+            margin-bottom: 1.2rem;
+        }
+
+        .lament-text strong {
+            color: #f5bc70;
+            font-weight: 800;
+        }
+
+        .tear-emoji {
+            font-size: 1.8rem;
+            display: inline-block;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5));
+        }
+
+        /* 春假对比惨案——时间线 */
+        .contrast-timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem 2rem 2.5rem 2rem;
+            background: linear-gradient(0deg, #0e0c09, #1f1b16);
+        }
+
+        .timeline-card {
+            background: #23201bb3;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid #6b4e2e;
+        }
+
+        .timeline-card.dream {
+            border-top: 5px solid #92b38f;
+        }
+
+        .timeline-card.reality {
+            border-top: 5px solid #b45f3b;
+        }
+
+        .timeline-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .dream .timeline-title {
+            color: #bcd0aa;
+        }
+
+        .reality .timeline-title {
+            color: #df8f60;
+        }
+
+        .date-block {
+            background: #00000055;
+            padding: 0.5rem;
+            border-radius: 40px;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .bitter-icon {
+            font-size: 2.2rem;
+        }
+
+        /* 校园悲惨画廊 (象征性) */
+        .gallery-sorrow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            padding: 2rem;
+            background: #0b0907;
+        }
+
+        .sorrow-card {
+            background: #2c241eb3;
+            border-radius: 2rem;
+            width: 180px;
+            text-align: center;
+            padding: 1rem 0.5rem;
+            transition: all 0.2s;
+            border: 1px solid #725837;
+        }
+
+        .sorrow-emoji {
+            font-size: 3.5rem;
+        }
+
+        .sorrow-text {
+            font-weight: 500;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: #e9cfaa;
+        }
+
+        /* 悲鸣按钮 + 互动 */
+        .wail-area {
+            padding: 2rem;
+            text-align: center;
+            background: #00000055;
+            border-top: 1px solid #583d22;
+        }
+
+        .cry-button {
+            background: #311f14;
+            border: 1px solid #ae7342;
+            color: #ffddb0;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 80px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Inter', monospace;
+            box-shadow: 0 4px 0 #3a251a;
+        }
+
+        .cry-button:hover {
+            background: #5a3c28;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #3a251a;
+        }
+
+        .cry-button:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #3a251a;
+        }
+
+        .counter-misery {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #d6ae7a;
+        }
+
+        /* 苦命注脚 */
+        .footer-curse {
+            background: #0e0b09;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #7c6346;
+            border-top: 1px dashed #5c421e;
+        }
+
+        @media (max-width: 680px) {
+            h1 {
+                font-size: 2.6rem;
+            }
+            .sub-hell {
+                font-size: 1rem;
+            }
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            .lament-text {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+            .timeline-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* 掉落枯叶效果点缀 */
+        @keyframes fall {
+            0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(300px) rotate(120deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="tragedy-container">
+    <div class="hero-grief">
+        <div class="campus-badge">
+            ⚰️ 沈阳师范大学 · 壬寅年暮春 ⚰️
+        </div>
+        <h1>
+            春假 · 归零<br>
+            五一 · 独哀
+        </h1>
+        <div class="sub-hell">
+            「 当南方大学沉醉于春假七日，沈师学子在教室凝视柳絮 」
+        </div>
+    </div>
+
+    <!-- 悲惨数据面板 -->
+    <div class="misery-stats">
+        <div class="stat-card">
+            <div class="stat-number">0</div>
+            <div class="stat-label">法定春假天数</div>
+            <div class="stat-footnote">理想中的踏青周 · 实际为零</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">5</div>
+            <div class="stat-label">普通五一假期</div>
+            <div class="stat-footnote">其中包含调休2天 · 并无春假概念</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">悲伤指数</div>
+            <div class="stat-footnote">对比其他高校春假的暴击伤害</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">💔 100%</div>
+            <div class="stat-label">沈师学子心碎率</div>
+            <div class="stat-footnote">据不正经调查统计</div>
+        </div>
+    </div>
+
+    <!-- 悲惨叙事 文字血泪 -->
+    <div class="lament-section">
+        <div class="lament-text">
+            <p><span class="tear-emoji">💧💧💧</span> <strong>噩耗通告：沈阳师范大学决定不设立春假</strong> <span class="tear-emoji">💧💧💧</span></p>
+            <p>当国内众多高校纷纷拥抱“春假”，给学子一场与春天的浪漫约会，而你身为沈师人——<br>
+            只能眼睁睁看着日历上<strong>“五一”孤零零的5天调休假</strong>，那本该属于<strong>春假+五一=豪华黄金周</strong>的梦彻底粉碎。<br>
+            校园里的桃花开了又谢，图书馆的座位满了又空，你无数次问苍天：<strong>“我们的春假到底去哪了？！！”</strong><br>
+            教务处无言，校历沉默，只有风里飘来一句：“参照国务院办公厅通知……”</p>
+            <p>📢 于是，没有春假的悲惨世界降临沈阳师范大学。<br>
+            别人在扬州廋西湖畔读诗，你在汇文楼里奋笔疾书；<br>
+            别人在厦门沙滩逐浪，你在北区操场含泪跑乐跑；<br>
+            别人发朋友圈＃春假plog，你只能转发《沈师没有春假的第n年，我哭了》。<br>
+            <strong>这不仅是假期时长的缺失，更是灵魂深处对春天的悼亡。</strong></p>
+            <p>—— 以上，来自一位濒临破防的沈师学子 🕯️</p>
+        </div>
+    </div>
+
+    <!-- 对比惨案模块：理想与现实 -->
+    <div class="contrast-timeline">
+        <div class="timeline-card dream">
+            <div class="timeline-title">🌸 别人家的春假 🌸</div>
+            <div class="bitter-icon">🏞️✈️🌺</div>
+            <div class="date-block">4月28日 - 5月5日 (春假+五一连休)</div>
+            <div style="font-size: 0.9rem;">踏青 · 赏樱 · 旅行 · 摄影 · 春日vlog<br>“放空自己，拥抱春天”</div>
+        </div>
+        <div class="timeline-card reality">
+            <div class="timeline-title">🥀 沈师人的现实 🥀</div>
+            <div class="bitter-icon">📚💺🌧️</div>
+            <div class="date-block">5月1日 - 5月5日 (仅调休假期)</div>
+            <div style="font-size: 0.9rem;">赶due · 复习 · 上课（部分课程补课）· 望着朋友圈假装开心<br>“春假？不存在的。”</div>
+        </div>
+    </div>
+
+    <!-- 悲惨校园图鉴 / 七宗罪式卡片 -->
+    <div class="gallery-sorrow">
+        <div class="sorrow-card">
+            <div class="sorrow-emoji">📖💔</div>
+            <div class="sorrow-text">图书馆三日游</div>
+            <div style="font-size:0.7rem; color:#b17f4b;">别人踏青 我温书</div>
+        </div>
+        <div class="sorrow-card">
+            <div class="sorrow-emoji">📱😭</div>
+            <div class="sorrow-text">刷屏暴击</div>
+            <div style="font-size:0.7rem; color:#b17f4b;">高中同学晒春假九宫格</div>
+        </div>
+        <div class="sorrow-card">
+            <div class="sorrow-emoji">🍜🥡</div>
+            <div class="sorrow-text">食堂苦笑</div>
+            <div style="font-size:0.7rem; color:#b17f4b;">五一特供“安慰套餐”</div>
+        </div>
+        <div class="sorrow-card">
+            <div class="sorrow-emoji">🎤🌧️</div>
+            <div class="sorrow-text">寝室嚎哭KTV</div>
+            <div style="font-size:0.7rem; color:#b17f4b;">《清明雨上》循环播放</div>
+        </div>
+        <div class="sorrow-card">
+            <div class="sorrow-emoji">📝⚰️</div>
+            <div class="sorrow-text">教务处投诉信（草稿）</div>
+            <div style="font-size:0.7rem; color:#b17f4b;">已存为“春假遗愿.txt”</div>
+        </div>
+    </div>
+
+    <!-- 互动区：积攒悲伤能量 -->
+    <div class="wail-area">
+        <button class="cry-button" id="cryTrigger">😭 点击哀悼 · 再无春假 😭</button>
+        <div class="counter-misery" id="miseryCountDisplay">
+            💔 全校心碎共鸣次数: <span id="cryCounter">0</span> 次 💔
+        </div>
+        <div class="counter-misery" style="font-size:0.7rem; margin-top:5px;">
+            （每点一次，代表一位沈师学子为失去的春假献上悲鸣）
+        </div>
+    </div>
+
+    <div class="footer-curse">
+        ⚠️ 沈阳师范大学 · 非官方春假受害者联盟 ⚠️<br>
+        数据模拟自真实校园怨念 · 愿明年春假能够降临沈师<br>
+        “没有一个春天会被遗忘，除了沈师的校历。” —— 沃兹基·硕德
+    </div>
+</div>
+
+<script>
+    // 悲惨计数器 · 全校哀鸣指数
+    let cryTotal = 0;
+    const cryCounterSpan = document.getElementById('cryCounter');
+    const cryBtn = document.getElementById('cryTrigger');
+
+    // 增加悲鸣次数并更新显示，模拟情绪反馈 + 动态标题彩蛋
+    function addMisery() {
+        cryTotal++;
+        cryCounterSpan.innerText = cryTotal;
+        // 稍稍改变按钮文本增加凄惨特效
+        if(cryTotal === 1) {
+            cryBtn.innerHTML = '😭 春假还给我 · 泪目 😭';
+        } else if(cryTotal === 5) {
+            cryBtn.innerHTML = '📢 强烈要求增设春假‼️ 😭';
+        } else if(cryTotal === 10) {
+            cryBtn.innerHTML = '🌪️ 沈师学子的愤怒悲鸣 🌪️';
+        } else if(cryTotal === 20) {
+            cryBtn.innerHTML = '⚰️ 春假已死，哀悼永存 ⚰️';
+            // 额外触发浮动提示
+            const extraMsg = document.createElement('div');
+            extraMsg.innerText = '💢 悲痛达到临界值！教务处电话被打爆 💢';
+            extraMsg.style.position = 'fixed';
+            extraMsg.style.bottom = '20px';
+            extraMsg.style.left = '20px';
+            extraMsg.style.background = '#2a1b12';
+            extraMsg.style.color = '#ffbc7a';
+            extraMsg.style.padding = '0.7rem 1.2rem';
+            extraMsg.style.borderRadius = '30px';
+            extraMsg.style.fontSize = '0.9rem';
+            extraMsg.style.zIndex = '999';
+            extraMsg.style.border = '1px solid #c5712e';
+            extraMsg.style.fontWeight = 'bold';
+            document.body.appendChild(extraMsg);
+            setTimeout(() => {
+                extraMsg.style.opacity = '0';
+                setTimeout(() => extraMsg.remove(), 1000);
+            }, 2800);
+        } 
+        else if(cryTotal === 30) {
+            cryBtn.innerHTML = '😫 校长信箱 · 春假请愿 😫';
+        }
+        else if(cryTotal > 40 && cryTotal % 15 === 0) {
+            // 随机悲报彩蛋
+            const sadMessages = ["🕯️ 春假碎梦·沈师无春 🕯️", "🌧️ 连丁香都哭了", "📅 校历：查无此假", "🎓 毕业前还能等到春假吗"];
+            const randomMsg = sadMessages[Math.floor(Math.random() * sadMessages.length)];
+            const floatMsg = document.createElement('div');
+            floatMsg.innerText = randomMsg;
+            floatMsg.style.position = 'fixed';
+            floatMsg.style.top = '30%';
+            floatMsg.style.left = '50%';
+            floatMsg.style.transform = 'translateX(-50%)';
+            floatMsg.style.backgroundColor = '#311f16';
+            floatMsg.style.padding = '0.5rem 1rem';
+            floatMsg.style.borderRadius = '28px';
+            floatMsg.style.fontSize = '0.9rem';
+            floatMsg.style.border = '1px solid #b47c44';
+            floatMsg.style.color = '#f3d8b0';
+            floatMsg.style.zIndex = '1000';
+            floatMsg.style.whiteSpace = 'nowrap';
+            document.body.appendChild(floatMsg);
+            setTimeout(() => {
+                floatMsg.style.opacity = '0';
+                setTimeout(() => floatMsg.remove(), 800);
+            }, 1500);
+        } 
+
+        // 修改页面标题造成悲惨呼应
+        if(cryTotal >= 3 && cryTotal < 8) {
+            document.title = `💔 沈师无春假 · 哀鸣${cryTotal}次 💔`;
+        } else if (cryTotal >= 8) {
+            document.title = `😭 还我春假 · 沈师之殇 (${cryTotal}) 😭`;
+        }
+      
+        // 控制台输出悲伤日志
+        console.log(`%c沈阳师范大学春假崩塌记录: 已有${cryTotal}人共鸣哭泣`, "color: #e0985e; font-size: 14px;");
+    }
+
+    cryBtn.addEventListener('click', addMisery);
+
+    // 页面载入时显示初始凄凉滚动彩蛋 - 飘落枯叶模拟春假凋零
+    function createFallingLeaf() {
+        const leaf = document.createElement('div');
+        leaf.innerHTML = '🍂';
+        leaf.style.position = 'fixed';
+        leaf.style.fontSize = '24px';
+        leaf.style.opacity = '0.7';
+        leaf.style.pointerEvents = 'none';
+        leaf.style.zIndex = '9999';
+        leaf.style.left = Math.random() * window.innerWidth + 'px';
+        leaf.style.top = '-30px';
+        leaf.style.animation = 'fall 4s linear forwards';
+        document.body.appendChild(leaf);
+        setTimeout(() => leaf.remove(), 4000);
+    }
+
+    // 每8秒掉落一片枯叶，象征凋谢的春假梦想 (循环2次后逐渐减少频率避免干扰)
+    let leafInterval;
+    function startFallingLeaves() {
+        let count = 0;
+        leafInterval = setInterval(() => {
+            createFallingLeaf();
+            count++;
+            if(count >= 12) { // 掉12片后减缓频率
+                clearInterval(leafInterval);
+                // 过一阵子再来一小阵悲叶
+                setTimeout(() => {
+                    const secondInterval = setInterval(() => {
+                        createFallingLeaf();
+                    }, 15000);
+                    // 但为了防止无限，5分钟后清除
+                    setTimeout(() => clearInterval(secondInterval), 300000);
+                }, 8000);
+            }
+        }, 2800);
+    }
+
+    startFallingLeaves();
+
+    // 添加悲鸣BGM? 不自动播放，但是加一个鼠标悬浮小彩蛋: 光标变成💔
+    const container = document.querySelector('.tragedy-container');
+    container.addEventListener('mouseenter', () => {
+        // 微妙效果: 改变鼠标样式仅此而已
+        document.body.style.cursor = `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewBox="0 0 24 24"><text x="0" y="20" font-size="20">💔</text></svg>') 12 20, auto`;
+    });
+    container.addEventListener('mouseleave', () => {
+        document.body.style.cursor = 'default';
+    });
+    
+    // 控制台额外输出悲惨预告
+    console.log("%c⚠️ 警告: 沈阳师范大学本学期未设置春假，因此产生大量精神损失 ⚠️", "color:#bd7a42; font-size: 16px; background:#1f1913; padding:4px 8px; border-radius:12px;");
+</script>
+</body>
+</html>
